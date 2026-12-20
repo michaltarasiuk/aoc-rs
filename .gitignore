@@ -1,4 +1,7 @@
 .DS_Store
 .env
-/inputs/
+/examples/*
+!/examples/.gitkeep
+/inputs/*
+!/inputs/.gitkeep
 /target
