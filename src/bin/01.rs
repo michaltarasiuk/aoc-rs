@@ -5,25 +5,17 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<u64> {
-    let mut counts = HashMap::new();
-    for line in input.lines() {
-        let id: u64 = line.parse().ok()?;
-        *counts.entry(id).or_insert(0) += 1;
-    }
-
-    let mut by_count: Vec<(u64, u64)> = counts.into_iter().collect();
-    if by_count.len() < 3 {
-        return None;
-    }
-    by_count.sort_by_key(|&(_, count)| count);
-
-    Some(by_count.iter().rev().take(3).map(|&(id, _)| id).product())
+    Some(ids_by_count(input)?.iter().rev().take(3).product())
 }
 
 fn part_two(input: &str) -> Option<u64> {
-    let mut counts = HashMap::new();
+    Some(ids_by_count(input)?.iter().take(3).product())
+}
+
+fn ids_by_count(input: &str) -> Option<Vec<u64>> {
+    let mut counts: HashMap<u64, u64> = HashMap::new();
     for line in input.lines() {
-        let id: u64 = line.parse().ok()?;
+        let id = line.parse().expect("invalid id");
         *counts.entry(id).or_insert(0) += 1;
     }
 
@@ -31,9 +23,9 @@ fn part_two(input: &str) -> Option<u64> {
     if by_count.len() < 3 {
         return None;
     }
-    by_count.sort_by_key(|&(_, count)| count);
+    by_count.sort_unstable_by_key(|&(id, count)| (count, id));
 
-    Some(by_count.iter().take(3).map(|&(id, _)| id).product())
+    Some(by_count.into_iter().map(|(id, _)| id).collect())
 }
 
 #[cfg(test)]
