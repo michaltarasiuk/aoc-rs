@@ -42,6 +42,9 @@ mod tests {
     #[test]
     fn example_part_one() {
         assert_eq!(part_one(&aoc::example(2)), Some(16));
+        assert_eq!(part_one("roygbv"), Some(11));
+        assert_eq!(part_one("vbgyor"), Some(30));
+        assert_eq!(part_one("vvvvvv"), Some(35));
     }
 
     #[test]
