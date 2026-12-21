@@ -5,14 +5,14 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<u64> {
-    Some(ids_by_count(input)?.iter().rev().take(3).product())
+    Some(ids_by_count(input).iter().rev().take(3).product())
 }
 
 fn part_two(input: &str) -> Option<u64> {
-    Some(ids_by_count(input)?.iter().take(3).product())
+    Some(ids_by_count(input).iter().take(3).product())
 }
 
-fn ids_by_count(input: &str) -> Option<Vec<u64>> {
+fn ids_by_count(input: &str) -> Vec<u64> {
     let mut counts: HashMap<u64, u64> = HashMap::new();
     for line in input.lines() {
         let id = line.parse().expect("invalid id");
@@ -20,12 +20,10 @@ fn ids_by_count(input: &str) -> Option<Vec<u64>> {
     }
 
     let mut by_count: Vec<(u64, u64)> = counts.into_iter().collect();
-    if by_count.len() < 3 {
-        return None;
-    }
+    assert!(by_count.len() >= 3, "need at least 3 distinct ids");
     by_count.sort_unstable_by_key(|&(id, count)| (count, id));
 
-    Some(by_count.into_iter().map(|(id, _)| id).collect())
+    by_count.into_iter().map(|(id, _)| id).collect()
 }
 
 #[cfg(test)]
