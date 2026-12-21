@@ -6,24 +6,23 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<u64> {
-    let program: Vec<char> = input.chars().collect();
-    Some(travel(&program))
+    Some(travel(input.chars()))
 }
 
 fn part_two(input: &str) -> Option<u64> {
     let mut program: Vec<char> = input.chars().collect();
     rearrange(&mut program);
-    Some(travel(&program))
+    Some(travel(program))
 }
 
-fn travel(program: &[char]) -> u64 {
+fn travel(program: impl IntoIterator<Item = char>) -> u64 {
     let mut distance: u64 = 0;
     let mut position: usize = 0;
     for instruction in program {
         loop {
             distance += 1;
             position = (position + 1) % WAYPOINTS.len();
-            if WAYPOINTS[position] == *instruction {
+            if WAYPOINTS[position] == instruction {
                 break;
             }
         }
