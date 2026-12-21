@@ -1,30 +1,38 @@
 const WAYPOINTS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
+const FURTHEST_FIRST: [char; 6] = ['r', 'v', 'b', 'g', 'y', 'o'];
 
 fn main() {
     aoc::run(2, part_one, part_two);
 }
 
 fn part_one(input: &str) -> Option<u64> {
-    Some(travel(input))
+    let program: Vec<char> = input.chars().collect();
+    Some(travel(&program))
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<u64> {
+    let mut program: Vec<char> = input.chars().collect();
+    rearrange(&mut program);
+    Some(travel(&program))
 }
 
-fn travel(program: &str) -> u64 {
+fn travel(program: &[char]) -> u64 {
     let mut distance: u64 = 0;
     let mut position: usize = 0;
-    for instruction in program.chars() {
+    for instruction in program {
         loop {
             distance += 1;
             position = (position + 1) % WAYPOINTS.len();
-            if WAYPOINTS[position] == instruction {
+            if WAYPOINTS[position] == *instruction {
                 break;
             }
         }
     }
     distance
+}
+
+fn rearrange(program: &mut [char]) {
+    program.sort_unstable_by_key(|color| FURTHEST_FIRST.iter().position(|next| next == color));
 }
 
 #[cfg(test)]
@@ -38,6 +46,9 @@ mod tests {
 
     #[test]
     fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(2)), None);
+        assert_eq!(part_two("rybryb"), Some(32));
+        assert_eq!(part_two("vrvbvg"), Some(33));
+        assert_eq!(part_two("groovyyoyo"), Some(55));
+        assert_eq!(part_two("roygbvroygbvroygbv"), Some(103));
     }
 }
