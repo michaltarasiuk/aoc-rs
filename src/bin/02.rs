@@ -5,9 +5,17 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<u64> {
+    Some(travel(input))
+}
+
+fn part_two(_input: &str) -> Option<u64> {
+    None
+}
+
+fn travel(program: &str) -> u64 {
     let mut distance: u64 = 0;
     let mut position: usize = 0;
-    for instruction in input.chars() {
+    for instruction in program.chars() {
         loop {
             distance += 1;
             position = (position + 1) % WAYPOINTS.len();
@@ -16,11 +24,7 @@ fn part_one(input: &str) -> Option<u64> {
             }
         }
     }
-    Some(distance)
-}
-
-fn part_two(_input: &str) -> Option<u64> {
-    None
+    distance
 }
 
 #[cfg(test)]
