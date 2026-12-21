@@ -16,7 +16,7 @@ fn ids_by_count(input: &str) -> Option<Vec<u64>> {
     let mut counts: HashMap<u64, u64> = HashMap::new();
     for line in input.lines() {
         let id = line.parse().expect("invalid id");
-        *counts.entry(id).or_insert(0) += 1;
+        *counts.entry(id).or_default() += 1;
     }
 
     let mut by_count: Vec<(u64, u64)> = counts.into_iter().collect();
