@@ -46,19 +46,14 @@ fn part_one(input: &str) -> Option<u64> {
     let grid = parse_grid(input);
 
     let mut squares: u64 = 0;
-    for (y, row) in grid.iter().enumerate() {
-        for (x, &cell) in row.iter().enumerate() {
-            if cell != TREE {
-                continue;
+    for Point { x, y } in trees(input) {
+        let mut square = Square::new(x, y);
+        while let Some(cells) = corner_cells(&grid, &square) {
+            let all_trees = cells.into_iter().all(|&cell| cell == TREE);
+            if all_trees {
+                squares += 1;
             }
-            let mut square = Square::new(x, y);
-            while let Some(cells) = corner_cells(&grid, &square) {
-                let all_trees = cells.into_iter().all(|&cell| cell == TREE);
-                if all_trees {
-                    squares += 1;
-                }
-                square = square.grow();
-            }
+            square = square.grow();
         }
     }
     Some(squares)
@@ -70,6 +65,15 @@ fn part_two(_input: &str) -> Option<u64> {
 
 fn parse_grid(input: &str) -> Vec<Vec<char>> {
     input.lines().map(|line| line.chars().collect()).collect()
+}
+
+fn trees(input: &str) -> impl Iterator<Item = Point> {
+    input.lines().enumerate().flat_map(|(y, line)| {
+        line.chars()
+            .enumerate()
+            .filter(|&(_, cell)| cell == TREE)
+            .map(move |(x, _)| Point { x, y })
+    })
 }
 
 fn corner_cells<'a>(grid: &'a [Vec<char>], square: &Square) -> Option<[&'a char; 4]> {
