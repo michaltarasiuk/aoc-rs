@@ -17,3 +17,12 @@ just check      # fmt, clippy and all tests, same as CI
 
 Shared helpers live in `src/lib.rs`. Inputs are not committed, as the
 [AoC author asks](https://adventofcode.com/about).
+
+## Tests
+
+- `example_part_one` / `example_part_two`: one assert on `examples/NN.txt`,
+  `None` until the part is solved.
+- `part_one_cases` / `part_two_cases`: optional, for short inline inputs. A table
+  of `(input, expected)` checked in a loop, with the input in the assert message.
+
+If the puzzle gives no answer for the example file, keep only the `_cases` test.

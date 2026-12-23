@@ -50,7 +50,7 @@ mod tests {
     }
 
     #[test]
-    fn counts_small_and_large_squares() {
+    fn part_one_cases() {
         let cases = [
             ("", 0),
             ("#", 0),
@@ -59,8 +59,8 @@ mod tests {
             ("#.#\n...\n#.#", 1),
             ("###\n###\n###", 5),
         ];
-        for (map, expected) in cases {
-            assert_eq!(part_one(map), Some(expected), "map:\n{map}");
+        for (input, expected) in cases {
+            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
         }
     }
 

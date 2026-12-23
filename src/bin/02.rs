@@ -41,16 +41,26 @@ mod tests {
     #[test]
     fn example_part_one() {
         assert_eq!(part_one(&aoc::example(2)), Some(16));
-        assert_eq!(part_one("roygbv"), Some(11));
-        assert_eq!(part_one("vbgyor"), Some(30));
-        assert_eq!(part_one("vvvvvv"), Some(35));
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two("rybryb"), Some(32));
-        assert_eq!(part_two("vrvbvg"), Some(33));
-        assert_eq!(part_two("groovyyoyo"), Some(55));
-        assert_eq!(part_two("roygbvroygbvroygbv"), Some(103));
+    fn part_one_cases() {
+        let cases = [("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)];
+        for (input, expected) in cases {
+            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
+        }
+    }
+
+    #[test]
+    fn part_two_cases() {
+        let cases = [
+            ("rybryb", 32),
+            ("vrvbvg", 33),
+            ("groovyyoyo", 55),
+            ("roygbvroygbvroygbv", 103),
+        ];
+        for (input, expected) in cases {
+            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
+        }
     }
 }

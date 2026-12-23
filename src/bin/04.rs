@@ -64,7 +64,7 @@ mod tests {
     }
 
     #[test]
-    fn counts_shortest_instructions_per_barcode() {
+    fn part_one_cases() {
         let cases = [
             ("rgbrgbrgbr", 3),
             ("?rv", 2),
@@ -73,8 +73,8 @@ mod tests {
             ("??b?????", 1),
             ("???", 1),
         ];
-        for (barcode, expected) in cases {
-            assert_eq!(part_one(barcode), Some(expected), "barcode: {barcode}");
+        for (input, expected) in cases {
+            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
         }
     }
 
