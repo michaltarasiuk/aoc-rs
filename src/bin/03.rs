@@ -1,43 +1,5 @@
 const TREE: char = '#';
 
-#[derive(Clone, Copy)]
-struct Point {
-    x: usize,
-    y: usize,
-}
-
-impl Point {
-    fn step_x(mut self) -> Self {
-        self.x += 1;
-        self
-    }
-
-    fn step_y(mut self) -> Self {
-        self.y += 1;
-        self
-    }
-}
-
-struct Square {
-    points: [Point; 4],
-}
-
-impl Square {
-    fn new(x: usize, y: usize) -> Self {
-        Self {
-            points: [Point { x, y }; 4],
-        }
-        .grow()
-    }
-
-    fn grow(self) -> Self {
-        let [ts, te, bs, be] = self.points;
-        Self {
-            points: [ts, te.step_x(), bs.step_y(), be.step_x().step_y()],
-        }
-    }
-}
-
 fn main() {
     aoc::run(3, part_one, part_two);
 }
@@ -51,13 +13,14 @@ fn part_one(input: &str) -> Option<u64> {
             if cell != TREE {
                 continue;
             }
-            let mut square = Square::new(x, y);
-            while let Some(cells) = corner_cells(&grid, &square) {
-                let all_trees = cells.into_iter().all(|&cell| cell == TREE);
-                if all_trees {
-                    squares += 1;
+            for size in 1.. {
+                let corners = [(x + size, y), (x, y + size), (x + size, y + size)];
+                let cells = corners_at(&grid, corners);
+                match cells {
+                    Some([TREE, TREE, TREE]) => squares += 1,
+                    Some(_) => {}
+                    None => break,
                 }
-                square = square.grow();
             }
         }
     }
@@ -72,9 +35,9 @@ fn parse_grid(input: &str) -> Vec<Vec<char>> {
     input.lines().map(|line| line.chars().collect()).collect()
 }
 
-fn corner_cells<'a>(grid: &'a [Vec<char>], square: &Square) -> Option<[&'a char; 4]> {
-    let [a, b, c, d] = square.points.map(|Point { x, y }| grid.get(y)?.get(x));
-    Some([a?, b?, c?, d?])
+fn corners_at(grid: &[Vec<char>], corners: [(usize, usize); 3]) -> Option<[char; 3]> {
+    let [a, b, c] = corners.map(|(x, y)| grid.get(y)?.get(x).copied());
+    Some([a?, b?, c?])
 }
 
 #[cfg(test)]
