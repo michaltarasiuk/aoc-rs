@@ -12,8 +12,9 @@ fn part_one(input: &str) -> Option<usize> {
     Some(total_instructions)
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<usize> {
+    let barcode = input.replace('\n', "");
+    Some(shortest_instructions(&barcode))
 }
 
 fn shortest_instructions(barcode: &str) -> usize {
@@ -79,6 +80,6 @@ mod tests {
 
     #[test]
     fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(4)), None);
+        assert_eq!(part_two(&aoc::example(4)), Some(29));
     }
 }
