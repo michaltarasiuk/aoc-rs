@@ -1,7 +1,7 @@
 use std::collections::{HashSet, VecDeque};
 
 const MAX_DIGITS: usize = 4;
-const MAX_PRESSES: u32 = 3;
+const MAX_PRESSES: u64 = 3;
 
 enum Button {
     Append(String),
@@ -30,7 +30,7 @@ fn part_two(input: &str) -> Option<u64> {
     Some(seen.iter().sum())
 }
 
-fn reachable(buttons: &[Button], allowed: impl Fn(u64, u32) -> bool) -> HashSet<u64> {
+fn reachable(buttons: &[Button], allowed: impl Fn(u64, u64) -> bool) -> HashSet<u64> {
     let mut seen = HashSet::new();
     let mut queue = VecDeque::from([(0, 0)]);
     while let Some((display, presses)) = queue.pop_front() {
