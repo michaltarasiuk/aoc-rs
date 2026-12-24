@@ -79,7 +79,13 @@ mod tests {
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(4)), Some(29));
+    fn part_two_cases() {
+        let cases = [(
+            "rro??\n?g\n?g???\n??r?????\n??g?\n??\nyy?v?o\n???v\nb?g??\n?y??v?or\n????r?o\n??\n?????\n?r??v?r",
+            16,
+        )];
+        for (input, expected) in cases {
+            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
+        }
     }
 }
