@@ -1,5 +1,7 @@
 use std::collections::{HashSet, VecDeque};
 
+const MAX_DIGITS: usize = 4;
+
 enum Button {
     Append(String),
     Multiply(u64),
@@ -38,7 +40,7 @@ fn part_two(input: &str) -> Option<u64> {
     while let Some(display) = queue.pop_front() {
         for button in &buttons {
             let next = press(display, button);
-            if next.to_string().len() > 4 || seen.contains(&next) {
+            if next.to_string().len() > MAX_DIGITS || seen.contains(&next) {
                 continue;
             }
             seen.insert(next);
