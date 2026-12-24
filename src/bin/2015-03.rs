@@ -5,17 +5,29 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<usize> {
-    let mut position = initial_position();
-    let mut visited = HashSet::from([position]);
+    let mut santa = initial_position();
+    let mut visited_houses = HashSet::from([santa]);
     for direction in input.chars() {
-        step(&mut position, direction);
-        visited.insert(position);
+        step(&mut santa, direction);
+        visited_houses.insert(santa);
     }
-    Some(visited.len())
+    Some(visited_houses.len())
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<usize> {
+    let mut santa = initial_position();
+    let mut robo_santa = initial_position();
+    let mut visited_houses = HashSet::from([santa, robo_santa]);
+    for (turn, direction) in input.chars().enumerate() {
+        let deliverer = if turn.is_multiple_of(2) {
+            &mut santa
+        } else {
+            &mut robo_santa
+        };
+        step(deliverer, direction);
+        visited_houses.insert(*deliverer);
+    }
+    Some(visited_houses.len())
 }
 
 fn initial_position() -> (i64, i64) {
