@@ -19,6 +19,10 @@ fn travel(program: impl IntoIterator<Item = char>) -> u64 {
     let mut distance = 0;
     let mut position = 0;
     for instruction in program {
+        assert!(
+            WAYPOINTS.contains(&instruction),
+            "unknown color: {instruction:?}"
+        );
         loop {
             distance += 1;
             position = (position + 1) % WAYPOINTS.len();
