@@ -7,7 +7,7 @@ fn main() {
 fn part_one(input: &str) -> Option<u64> {
     let grid = parse_grid(input);
 
-    let mut squares: u64 = 0;
+    let mut squares = 0;
     for (y, row) in grid.iter().enumerate() {
         for (x, &cell) in row.iter().enumerate() {
             if cell != TREE {

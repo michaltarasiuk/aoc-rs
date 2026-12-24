@@ -16,8 +16,8 @@ fn part_two(input: &str) -> Option<u64> {
 }
 
 fn travel(program: impl IntoIterator<Item = char>) -> u64 {
-    let mut distance: u64 = 0;
-    let mut position: usize = 0;
+    let mut distance = 0;
+    let mut position = 0;
     for instruction in program {
         loop {
             distance += 1;

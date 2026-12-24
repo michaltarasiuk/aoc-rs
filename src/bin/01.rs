@@ -13,7 +13,7 @@ fn part_two(input: &str) -> Option<u64> {
 }
 
 fn ids_by_count(input: &str) -> Vec<u64> {
-    let mut counts: HashMap<u64, u64> = HashMap::new();
+    let mut counts = HashMap::new();
     for line in input.lines() {
         let id = line.parse().expect("invalid id");
         *counts.entry(id).or_default() += 1;

@@ -5,7 +5,7 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<usize> {
-    let mut total_instructions: usize = 0;
+    let mut total_instructions = 0;
     for line in input.lines() {
         total_instructions += shortest_instructions(line);
     }
@@ -18,7 +18,7 @@ fn part_two(input: &str) -> Option<usize> {
 }
 
 fn shortest_instructions(barcode: &str) -> usize {
-    let mut size: usize = 1;
+    let mut size = 1;
     let colors: Vec<char> = barcode.chars().collect();
     loop {
         let groups = group_by_slot(&colors, size);
