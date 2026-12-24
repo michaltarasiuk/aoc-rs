@@ -2,7 +2,7 @@ const WAYPOINTS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 const FURTHEST_FIRST: [char; 6] = ['r', 'v', 'b', 'g', 'y', 'o'];
 
 fn main() {
-    aoc::run(2, part_one, part_two);
+    aoc::run(2026, 2, part_one, part_two);
 }
 
 fn part_one(input: &str) -> Option<u64> {
@@ -44,7 +44,7 @@ mod tests {
 
     #[test]
     fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(2)), Some(16));
+        assert_eq!(part_one(&aoc::example(2026, 2)), Some(16));
     }
 
     #[test]

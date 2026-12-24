@@ -1,7 +1,7 @@
 const UNKNOWN: char = '?';
 
 fn main() {
-    aoc::run(4, part_one, part_two);
+    aoc::run(2026, 4, part_one, part_two);
 }
 
 fn part_one(input: &str) -> Option<usize> {
@@ -60,7 +60,7 @@ mod tests {
 
     #[test]
     fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(4)), Some(16));
+        assert_eq!(part_one(&aoc::example(2026, 4)), Some(16));
     }
 
     #[test]

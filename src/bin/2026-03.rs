@@ -1,7 +1,7 @@
 const TREE: char = '#';
 
 fn main() {
-    aoc::run(3, part_one, part_two);
+    aoc::run(2026, 3, part_one, part_two);
 }
 
 fn part_one(input: &str) -> Option<u64> {
@@ -46,7 +46,7 @@ mod tests {
 
     #[test]
     fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(3)), Some(5));
+        assert_eq!(part_one(&aoc::example(2026, 3)), Some(5));
     }
 
     #[test]
@@ -66,6 +66,6 @@ mod tests {
 
     #[test]
     fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(3)), None);
+        assert_eq!(part_two(&aoc::example(2026, 3)), None);
     }
 }

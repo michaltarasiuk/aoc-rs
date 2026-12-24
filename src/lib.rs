@@ -3,23 +3,24 @@ use std::fs;
 use std::time::Instant;
 
 pub fn run<A: Display, B: Display>(
+    year: u32,
     day: u32,
     part_one: impl Fn(&str) -> Option<A>,
     part_two: impl Fn(&str) -> Option<B>,
 ) {
-    let input = read("inputs", day);
+    let input = read("inputs", year, day);
 
     print_part(1, &input, part_one);
     print_part(2, &input, part_two);
 }
 
 #[must_use]
-pub fn example(day: u32) -> String {
-    read("examples", day)
+pub fn example(year: u32, day: u32) -> String {
+    read("examples", year, day)
 }
 
-fn read(dir: &str, day: u32) -> String {
-    let path = format!("{}/{dir}/{day:02}.txt", env!("CARGO_MANIFEST_DIR"));
+fn read(dir: &str, year: u32, day: u32) -> String {
+    let path = format!("{}/{dir}/{year}-{day:02}.txt", env!("CARGO_MANIFEST_DIR"));
     fs::read_to_string(&path)
         .unwrap_or_else(|err| panic!("cannot read {path}: {err}"))
         .trim_end()
