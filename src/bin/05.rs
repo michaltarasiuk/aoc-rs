@@ -1,6 +1,7 @@
 use std::collections::{HashSet, VecDeque};
 
 const MAX_DIGITS: usize = 4;
+const MAX_PRESSES: u32 = 3;
 
 enum Button {
     Append(String),
@@ -16,38 +17,31 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<u64> {
-    let mut seen = HashSet::new();
     let buttons = parse_buttons(input);
-    for a in &buttons {
-        let first = press(0, a);
-        seen.insert(first);
-        for b in &buttons {
-            let second = press(first, b);
-            seen.insert(second);
-            for c in &buttons {
-                let third = press(second, c);
-                seen.insert(third);
-            }
-        }
-    }
+    let seen = reachable(&buttons, |_, presses| presses <= MAX_PRESSES);
     Some(seen.iter().sum())
 }
 
 fn part_two(input: &str) -> Option<u64> {
-    let mut seen = HashSet::new();
-    let mut queue = VecDeque::from([0]);
     let buttons = parse_buttons(input);
-    while let Some(display) = queue.pop_front() {
-        for button in &buttons {
+    let seen = reachable(&buttons, |display, _| {
+        display.to_string().len() <= MAX_DIGITS
+    });
+    Some(seen.iter().sum())
+}
+
+fn reachable(buttons: &[Button], allowed: impl Fn(u64, u32) -> bool) -> HashSet<u64> {
+    let mut seen = HashSet::new();
+    let mut queue = VecDeque::from([(0, 0)]);
+    while let Some((display, presses)) = queue.pop_front() {
+        for button in buttons {
             let next = press(display, button);
-            if next.to_string().len() > MAX_DIGITS || seen.contains(&next) {
-                continue;
+            if allowed(next, presses + 1) && seen.insert(next) {
+                queue.push_back((next, presses + 1));
             }
-            seen.insert(next);
-            queue.push_back(next);
         }
     }
-    Some(seen.iter().sum())
+    seen
 }
 
 fn parse_buttons(input: &str) -> Vec<Button> {
