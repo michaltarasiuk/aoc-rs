@@ -3,19 +3,26 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<i64> {
-    let floor = input
-        .chars()
-        .map(|instruction| match instruction {
-            '(' => 1,
-            ')' => -1,
-            _ => panic!("unknown instruction: {instruction:?}"),
-        })
-        .sum();
-    Some(floor)
+    Some(input.chars().map(floor_change).sum())
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<usize> {
+    let mut floor = 0;
+    for (position, instruction) in (1..).zip(input.chars()) {
+        floor += floor_change(instruction);
+        if floor == -1 {
+            return Some(position);
+        }
+    }
+    panic!("never enters the basement")
+}
+
+fn floor_change(instruction: char) -> i64 {
+    match instruction {
+        '(' => 1,
+        ')' => -1,
+        _ => panic!("unknown instruction: {instruction:?}"),
+    }
 }
 
 #[cfg(test)]
@@ -37,7 +44,10 @@ mod tests {
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(2015, 1)), None);
+    fn part_two_cases() {
+        let cases = [(")", 1), ("()())", 5)];
+        for (input, expected) in cases {
+            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
+        }
     }
 }
