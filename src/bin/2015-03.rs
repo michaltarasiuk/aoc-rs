@@ -57,6 +57,8 @@ mod tests {
 
     #[test]
     fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(2015, 3)), None);
+        assert_eq!(part_two("^v"), Some(3));
+        assert_eq!(part_two("^>v<"), Some(3));
+        assert_eq!(part_two("^v^v^v^v^v"), Some(11));
     }
 }
