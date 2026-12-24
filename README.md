@@ -18,6 +18,9 @@ just check      # fmt, clippy and all tests, same as CI
 Shared helpers live in `src/lib.rs`. Inputs are not committed, as the
 [AoC author asks](https://adventofcode.com/about).
 
+Number types: `u64` for puzzle values and answers, `usize` for indexes and
+lengths, and `i64` only when a value can be negative.
+
 ## Tests
 
 - `example_part_one` / `example_part_two`: one assert on `examples/NN.txt`,
