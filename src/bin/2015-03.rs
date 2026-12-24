@@ -5,12 +5,11 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<usize> {
-    let mut visited = HashSet::from([(0, 0)]);
-    let mut x: i64 = 0;
-    let mut y: i64 = 0;
+    let mut position = initial_position();
+    let mut visited = HashSet::from([position]);
     for direction in input.chars() {
-        step(&mut x, &mut y, direction);
-        visited.insert((x, y));
+        step(&mut position, direction);
+        visited.insert(position);
     }
     Some(visited.len())
 }
@@ -19,7 +18,11 @@ fn part_two(_input: &str) -> Option<u64> {
     None
 }
 
-fn step(x: &mut i64, y: &mut i64, direction: char) {
+fn initial_position() -> (i64, i64) {
+    (0, 0)
+}
+
+fn step((x, y): &mut (i64, i64), direction: char) {
     match direction {
         '^' => *y += 1,
         'v' => *y -= 1,
