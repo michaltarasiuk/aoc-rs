@@ -15,7 +15,7 @@ fn main() {
 
 fn part_one(input: &str) -> Option<u64> {
     let mut seen = HashSet::new();
-    let buttons: Vec<Button> = input.split_whitespace().map(parse_button).collect();
+    let buttons = parse_buttons(input);
     for a in &buttons {
         let first = press(0, a);
         seen.insert(first);
@@ -34,7 +34,7 @@ fn part_one(input: &str) -> Option<u64> {
 fn part_two(input: &str) -> Option<u64> {
     let mut seen = HashSet::new();
     let mut queue = VecDeque::from([0]);
-    let buttons: Vec<Button> = input.split_whitespace().map(parse_button).collect();
+    let buttons = parse_buttons(input);
     while let Some(display) = queue.pop_front() {
         for button in &buttons {
             let next = press(display, button);
@@ -46,6 +46,10 @@ fn part_two(input: &str) -> Option<u64> {
         }
     }
     Some(seen.iter().sum())
+}
+
+fn parse_buttons(input: &str) -> Vec<Button> {
+    input.split_whitespace().map(parse_button).collect()
 }
 
 fn parse_button(token: &str) -> Button {
