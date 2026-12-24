@@ -14,8 +14,13 @@ fn part_one(input: &str) -> Option<u64> {
     Some(paper)
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<u64> {
+    let ribbon: u64 = input
+        .lines()
+        .map(parse_box)
+        .map(|(l, w, h)| 2 * (l + w).min(w + h).min(h + l) + l * w * h)
+        .sum();
+    Some(ribbon)
 }
 
 fn parse_box(line: &str) -> (u64, u64, u64) {
@@ -41,6 +46,7 @@ mod tests {
 
     #[test]
     fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(2015, 2)), None);
+        assert_eq!(part_two("2x3x4"), Some(34));
+        assert_eq!(part_two("1x1x10"), Some(14));
     }
 }
