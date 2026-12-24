@@ -134,7 +134,7 @@ mod tests {
 
     #[test]
     fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(5)), Some(35332647));
+        assert_eq!(part_two(&aoc::example(5)), Some(35_332_647));
     }
 
     #[test]
