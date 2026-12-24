@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 
 enum Button {
     Append(String),
@@ -31,8 +31,21 @@ fn part_one(input: &str) -> Option<u64> {
     Some(seen.iter().sum())
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<u64> {
+    let mut seen = HashSet::new();
+    let mut queue = VecDeque::from([0]);
+    let buttons: Vec<Button> = input.split_whitespace().map(parse_button).collect();
+    while let Some(display) = queue.pop_front() {
+        for button in &buttons {
+            let next = press(display, button);
+            if next.to_string().len() > 4 || seen.contains(&next) {
+                continue;
+            }
+            seen.insert(next);
+            queue.push_back(next);
+        }
+    }
+    Some(seen.iter().sum())
 }
 
 fn parse_button(token: &str) -> Button {
@@ -121,6 +134,14 @@ mod tests {
 
     #[test]
     fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(5)), None);
+        assert_eq!(part_two(&aoc::example(5)), Some(35332647));
+    }
+
+    #[test]
+    fn part_two_cases() {
+        let cases = [("[bksp]", 0), ("[3]", 3 + 33 + 333 + 3333)];
+        for (input, expected) in cases {
+            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
+        }
     }
 }
