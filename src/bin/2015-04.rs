@@ -6,8 +6,8 @@ fn part_one(input: &str) -> Option<u64> {
     find_number(input, "00000")
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<u64> {
+    find_number(input, "000000")
 }
 
 fn find_number(input: &str, prefix: &str) -> Option<u64> {
