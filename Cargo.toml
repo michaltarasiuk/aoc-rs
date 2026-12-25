@@ -5,6 +5,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
+md5 = "0.8.1"
 
 [lints.rust]
 unsafe_code = "warn"
