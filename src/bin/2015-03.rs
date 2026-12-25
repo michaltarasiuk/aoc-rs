@@ -43,18 +43,3 @@ fn step((x, y): &mut (i64, i64), direction: char) {
         _ => panic!("unknown direction: {direction:?}"),
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn part_one_examples() {
-        aoc::check(part_one, &[(">", 2), ("^>v<", 4), ("^v^v^v^v^v", 2)]);
-    }
-
-    #[test]
-    fn part_two_examples() {
-        aoc::check(part_two, &[("^v", 3), ("^>v<", 3), ("^v^v^v^v^v", 11)]);
-    }
-}

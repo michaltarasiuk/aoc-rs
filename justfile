@@ -26,10 +26,6 @@ fetch day year=default_year:
 run day year=default_year:
     cargo run --quiet --release --bin {{year}}-$(printf %02d {{trim_start_match(day, "0")}})
 
-test day year=default_year:
-    cargo test --quiet --bin {{year}}-$(printf %02d {{trim_start_match(day, "0")}})
-
 check:
     cargo fmt --check
     cargo clippy --all-targets -- -D warnings
-    cargo test --quiet

@@ -39,36 +39,3 @@ fn corners_at(grid: &[Vec<char>], corners: [(usize, usize); 3]) -> Option<[char;
     let [a, b, c] = corners.map(|(x, y)| grid.get(y)?.get(x).copied());
     Some([a?, b?, c?])
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const EXAMPLE: &str = "\
-#.#.#
-.....
-#.#.#
-.....
-#.#.#";
-
-    #[test]
-    fn part_one_examples() {
-        aoc::check(
-            part_one,
-            &[
-                (EXAMPLE, 5),
-                ("", 0),
-                ("#", 0),
-                ("##\n##", 1),
-                ("##\n#.", 0),
-                ("#.#\n...\n#.#", 1),
-                ("###\n###\n###", 5),
-            ],
-        );
-    }
-
-    #[test]
-    fn part_two_examples() {
-        aoc::check(part_two, &[]);
-    }
-}

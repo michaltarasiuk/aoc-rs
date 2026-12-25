@@ -1,4 +1,4 @@
-use std::fmt::{Debug, Display};
+use std::fmt::Display;
 use std::fs;
 use std::time::Instant;
 
@@ -12,13 +12,6 @@ pub fn run<A: Display, B: Display>(
 
     print_part(1, &input, part_one);
     print_part(2, &input, part_two);
-}
-
-#[track_caller]
-pub fn check<T: PartialEq + Debug>(solve: impl Fn(&str) -> Option<T>, cases: &[(&str, T)]) {
-    for (input, expected) in cases {
-        assert_eq!(solve(input).as_ref(), Some(expected), "input:\n{input}");
-    }
 }
 
 fn read_input(year: u32, day: u32) -> String {

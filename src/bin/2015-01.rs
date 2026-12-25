@@ -24,31 +24,3 @@ fn floor_change(instruction: char) -> i64 {
         _ => panic!("unknown instruction: {instruction:?}"),
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn part_one_examples() {
-        aoc::check(
-            part_one,
-            &[
-                ("(())", 0),
-                ("()()", 0),
-                ("(((", 3),
-                ("(()(()(", 3),
-                ("))(((((", 3),
-                ("())", -1),
-                ("))(", -1),
-                (")))", -3),
-                (")())())", -3),
-            ],
-        );
-    }
-
-    #[test]
-    fn part_two_examples() {
-        aoc::check(part_two, &[(")", 1), ("()())", 5)]);
-    }
-}

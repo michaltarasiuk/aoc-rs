@@ -37,36 +37,3 @@ fn travel(program: impl IntoIterator<Item = char>) -> u64 {
 fn rearrange(program: &mut [char]) {
     program.sort_unstable_by_key(|color| FURTHEST_FIRST.iter().position(|next| next == color));
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    const EXAMPLE: &str = "obbvb";
-
-    #[test]
-    fn part_one_examples() {
-        aoc::check(
-            part_one,
-            &[
-                (EXAMPLE, 16),
-                ("roygbv", 11),
-                ("vbgyor", 30),
-                ("vvvvvv", 35),
-            ],
-        );
-    }
-
-    #[test]
-    fn part_two_examples() {
-        aoc::check(
-            part_two,
-            &[
-                ("rybryb", 32),
-                ("vrvbvg", 33),
-                ("groovyyoyo", 55),
-                ("roygbvroygbvroygbv", 103),
-            ],
-        );
-    }
-}

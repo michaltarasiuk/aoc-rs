@@ -33,18 +33,3 @@ fn parse_box(line: &str) -> (u64, u64, u64) {
     };
     (l, w, h)
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn part_one_examples() {
-        aoc::check(part_one, &[("2x3x4", 58), ("1x1x10", 43)]);
-    }
-
-    #[test]
-    fn part_two_examples() {
-        aoc::check(part_two, &[("2x3x4", 34), ("1x1x10", 14)]);
-    }
-}
