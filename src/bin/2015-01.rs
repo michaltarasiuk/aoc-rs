@@ -30,24 +30,25 @@ mod tests {
     use super::*;
 
     #[test]
-    fn part_one_cases() {
-        let cases = [
-            ("(())", 0),
-            ("(()(()(", 3),
-            ("))(((((", 3),
-            ("())", -1),
-            (")())())", -3),
-        ];
-        for (input, expected) in cases {
-            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
-        }
+    fn part_one_examples() {
+        aoc::check(
+            part_one,
+            &[
+                ("(())", 0),
+                ("()()", 0),
+                ("(((", 3),
+                ("(()(()(", 3),
+                ("))(((((", 3),
+                ("())", -1),
+                ("))(", -1),
+                (")))", -3),
+                (")())())", -3),
+            ],
+        );
     }
 
     #[test]
-    fn part_two_cases() {
-        let cases = [(")", 1), ("()())", 5)];
-        for (input, expected) in cases {
-            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
-        }
+    fn part_two_examples() {
+        aoc::check(part_two, &[(")", 1), ("()())", 5)]);
     }
 }

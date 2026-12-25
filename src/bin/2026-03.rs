@@ -44,28 +44,31 @@ fn corners_at(grid: &[Vec<char>], corners: [(usize, usize); 3]) -> Option<[char;
 mod tests {
     use super::*;
 
+    const EXAMPLE: &str = "\
+#.#.#
+.....
+#.#.#
+.....
+#.#.#";
+
     #[test]
-    fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(2026, 3)), Some(5));
+    fn part_one_examples() {
+        aoc::check(
+            part_one,
+            &[
+                (EXAMPLE, 5),
+                ("", 0),
+                ("#", 0),
+                ("##\n##", 1),
+                ("##\n#.", 0),
+                ("#.#\n...\n#.#", 1),
+                ("###\n###\n###", 5),
+            ],
+        );
     }
 
     #[test]
-    fn part_one_cases() {
-        let cases = [
-            ("", 0),
-            ("#", 0),
-            ("##\n##", 1),
-            ("##\n#.", 0),
-            ("#.#\n...\n#.#", 1),
-            ("###\n###\n###", 5),
-        ];
-        for (input, expected) in cases {
-            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
-        }
-    }
-
-    #[test]
-    fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(2026, 3)), None);
+    fn part_two_examples() {
+        aoc::check(part_two, &[]);
     }
 }

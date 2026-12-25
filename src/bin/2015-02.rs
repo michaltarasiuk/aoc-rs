@@ -39,14 +39,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn example_part_one() {
-        assert_eq!(part_one("2x3x4"), Some(58));
-        assert_eq!(part_one("1x1x10"), Some(43));
+    fn part_one_examples() {
+        aoc::check(part_one, &[("2x3x4", 58), ("1x1x10", 43)]);
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two("2x3x4"), Some(34));
-        assert_eq!(part_two("1x1x10"), Some(14));
+    fn part_two_examples() {
+        aoc::check(part_two, &[("2x3x4", 34), ("1x1x10", 14)]);
     }
 }

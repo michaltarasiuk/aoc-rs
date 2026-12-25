@@ -58,34 +58,48 @@ fn all_equal(colors: &[char]) -> bool {
 mod tests {
     use super::*;
 
+    const EXAMPLE: &str = "\
+rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???";
+
+    const PART_TWO_EXAMPLE: &str = "\
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r";
+
     #[test]
-    fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(2026, 4)), Some(16));
+    fn part_one_examples() {
+        aoc::check(
+            part_one,
+            &[
+                (EXAMPLE, 16),
+                ("rgbrgbrgbr", 3),
+                ("?rv", 2),
+                ("o??v???y", 5),
+                ("??bg?v??", 4),
+                ("??b?????", 1),
+                ("???", 1),
+            ],
+        );
     }
 
     #[test]
-    fn part_one_cases() {
-        let cases = [
-            ("rgbrgbrgbr", 3),
-            ("?rv", 2),
-            ("o??v???y", 5),
-            ("??bg?v??", 4),
-            ("??b?????", 1),
-            ("???", 1),
-        ];
-        for (input, expected) in cases {
-            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
-        }
-    }
-
-    #[test]
-    fn part_two_cases() {
-        let cases = [(
-            "rro??\n?g\n?g???\n??r?????\n??g?\n??\nyy?v?o\n???v\nb?g??\n?y??v?or\n????r?o\n??\n?????\n?r??v?r",
-            16,
-        )];
-        for (input, expected) in cases {
-            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
-        }
+    fn part_two_examples() {
+        aoc::check(part_two, &[(PART_TWO_EXAMPLE, 16)]);
     }
 }

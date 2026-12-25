@@ -9,7 +9,6 @@
 
 ```sh
 just new 2      # create src/bin/2026-02.rs and download the input
-just example 2  # save the copied puzzle example to examples/2026-02.txt
 just test 2     # run the example tests
 just run 2      # run on the real input, in release mode
 just check      # fmt, clippy and all tests, same as CI
@@ -26,9 +25,23 @@ lengths, and `i64` only when a value can be negative.
 
 ## Tests
 
-- `example_part_one` / `example_part_two`: one assert on `examples/YYYY-NN.txt`,
-  `None` until the part is solved.
-- `part_one_cases` / `part_two_cases`: optional, for short inline inputs. A table
-  of `(input, expected)` checked in a loop, with the input in the assert message.
+Each day has `part_one_examples` and `part_two_examples`, which pass every
+example from the puzzle text to `aoc::check` as `(input, expected)` pairs:
 
-If the puzzle gives no answer for the example file, keep only the `_cases` test.
+```rust
+const EXAMPLE: &str = "\
+#.#.#
+.....
+#.#.#";
+
+#[test]
+fn part_one_examples() {
+    aoc::check(part_one, &[(EXAMPLE, 5), ("##\n##", 1)]);
+}
+```
+
+- Name a multi-line example `EXAMPLE`, or `PART_TWO_EXAMPLE` if part two has its
+  own. Start it with `"\` and close the quote right after the last line, so there
+  is no trailing newline.
+- Use only answers the puzzle gives, never ones computed by your own solution.
+- Leave the list empty (`&[]`) until the part is solved.

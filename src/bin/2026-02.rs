@@ -42,29 +42,31 @@ fn rearrange(program: &mut [char]) {
 mod tests {
     use super::*;
 
+    const EXAMPLE: &str = "obbvb";
+
     #[test]
-    fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(2026, 2)), Some(16));
+    fn part_one_examples() {
+        aoc::check(
+            part_one,
+            &[
+                (EXAMPLE, 16),
+                ("roygbv", 11),
+                ("vbgyor", 30),
+                ("vvvvvv", 35),
+            ],
+        );
     }
 
     #[test]
-    fn part_one_cases() {
-        let cases = [("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)];
-        for (input, expected) in cases {
-            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
-        }
-    }
-
-    #[test]
-    fn part_two_cases() {
-        let cases = [
-            ("rybryb", 32),
-            ("vrvbvg", 33),
-            ("groovyyoyo", 55),
-            ("roygbvroygbvroygbv", 103),
-        ];
-        for (input, expected) in cases {
-            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
-        }
+    fn part_two_examples() {
+        aoc::check(
+            part_two,
+            &[
+                ("rybryb", 32),
+                ("vrvbvg", 33),
+                ("groovyyoyo", 55),
+                ("roygbvroygbvroygbv", 103),
+            ],
+        );
     }
 }

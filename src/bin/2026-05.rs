@@ -97,17 +97,14 @@ fn press(display: u64, button: &Button) -> u64 {
 mod tests {
     use super::*;
 
-    #[test]
-    fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(2026, 5)), Some(4268));
-    }
+    const EXAMPLE: &str = "[9] [*9] [/2] [1->9] [oct] [bksp]";
 
     #[test]
-    fn part_one_cases() {
-        let cases = [("[bksp]", 0), ("[3]", 3 + 33 + 333)];
-        for (input, expected) in cases {
-            assert_eq!(part_one(input), Some(expected), "input:\n{input}");
-        }
+    fn part_one_examples() {
+        aoc::check(
+            part_one,
+            &[(EXAMPLE, 4268), ("[bksp]", 0), ("[3]", 3 + 33 + 333)],
+        );
     }
 
     #[test]
@@ -133,15 +130,14 @@ mod tests {
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(2026, 5)), Some(35_332_647));
-    }
-
-    #[test]
-    fn part_two_cases() {
-        let cases = [("[bksp]", 0), ("[3]", 3 + 33 + 333 + 3333)];
-        for (input, expected) in cases {
-            assert_eq!(part_two(input), Some(expected), "input:\n{input}");
-        }
+    fn part_two_examples() {
+        aoc::check(
+            part_two,
+            &[
+                (EXAMPLE, 35_332_647),
+                ("[bksp]", 0),
+                ("[3]", 3 + 33 + 333 + 3333),
+            ],
+        );
     }
 }

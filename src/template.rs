@@ -15,12 +15,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(YEAR, DAY)), None);
+    fn part_one_examples() {
+        aoc::check(part_one, &[]);
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(YEAR, DAY)), None);
+    fn part_two_examples() {
+        aoc::check(part_two, &[]);
     }
 }

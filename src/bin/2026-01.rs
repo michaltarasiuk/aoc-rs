@@ -30,13 +30,36 @@ fn ids_by_count(input: &str) -> Vec<u64> {
 mod tests {
     use super::*;
 
+    const EXAMPLE: &str = "\
+57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76";
+
     #[test]
-    fn example_part_one() {
-        assert_eq!(part_one(&aoc::example(2026, 1)), Some(186_276));
+    fn part_one_examples() {
+        aoc::check(part_one, &[(EXAMPLE, 186_276)]);
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two(&aoc::example(2026, 1)), Some(193_050));
+    fn part_two_examples() {
+        aoc::check(part_two, &[(EXAMPLE, 193_050)]);
     }
 }

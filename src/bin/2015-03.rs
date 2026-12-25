@@ -49,16 +49,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn example_part_one() {
-        assert_eq!(part_one(">"), Some(2));
-        assert_eq!(part_one("^>v<"), Some(4));
-        assert_eq!(part_one("^v^v^v^v^v"), Some(2));
+    fn part_one_examples() {
+        aoc::check(part_one, &[(">", 2), ("^>v<", 4), ("^v^v^v^v^v", 2)]);
     }
 
     #[test]
-    fn example_part_two() {
-        assert_eq!(part_two("^v"), Some(3));
-        assert_eq!(part_two("^>v<"), Some(3));
-        assert_eq!(part_two("^v^v^v^v^v"), Some(11));
+    fn part_two_examples() {
+        aoc::check(part_two, &[("^v", 3), ("^>v<", 3), ("^v^v^v^v^v", 11)]);
     }
 }
