@@ -10,16 +10,19 @@ fn part_one(input: &str) -> Option<u16> {
     let mut signals = HashMap::new();
     let instructions = parse_instructions(input);
     run_instructions(&instructions, &mut signals);
-    signals.get("a").copied()
+    let a = *signals.get("a").expect("wire a should have a signal");
+    Some(a)
 }
 
 fn part_two(input: &str) -> Option<u16> {
     let mut signals = HashMap::new();
     let instructions = parse_instructions(input);
     run_instructions(&instructions, &mut signals);
-    let mut signals = HashMap::from([("b", *signals.get("a").expect("k"))]);
+    let a = *signals.get("a").expect("wire a should have a signal");
+    let mut signals = HashMap::from([("b", a)]);
     run_instructions(&instructions, &mut signals);
-    signals.get("a").copied()
+    let a = *signals.get("a").expect("wire a should have a signal");
+    Some(a)
 }
 
 fn run_instructions<'a>(instructions: &[Instruction<'a>], signals: &mut HashMap<&'a str, u16>) {
