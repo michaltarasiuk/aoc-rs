@@ -9,9 +9,9 @@ struct Rect {
 
 impl Rect {
     fn points(&self) -> impl Iterator<Item = Point> {
-        let (from_x, from_y) = self.from;
-        let (to_x, to_y) = self.to;
-        (from_x..=to_x).flat_map(move |x| (from_y..=to_y).map(move |y| (x, y)))
+        let xs = self.from.0..=self.to.0;
+        let ys = self.from.1..=self.to.1;
+        xs.flat_map(move |x| ys.clone().map(move |y| (x, y)))
     }
 }
 
