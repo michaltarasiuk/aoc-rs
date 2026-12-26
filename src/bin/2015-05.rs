@@ -33,8 +33,8 @@ fn has_forbidden_pair(s: &str) -> bool {
 }
 
 fn has_repeated_pair(s: &str) -> bool {
-    let chars: Vec<char> = s.chars().collect();
-    chars
+    s.chars()
+        .collect::<Vec<char>>()
         .array_windows()
         .any(|[a, b]| s.matches(&format!("{a}{b}")).nth(1).is_some())
 }
