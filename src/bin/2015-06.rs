@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 type Point = (u64, u64);
 
@@ -52,8 +52,25 @@ fn part_one(input: &str) -> Option<usize> {
     Some(lit_lights.len())
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(input: &str) -> Option<u64> {
+    let mut brightness: HashMap<Point, u64> = HashMap::new();
+    for Instruction { action, rect } in parse_instructions(input) {
+        for light in rect.points() {
+            match action {
+                Action::TurnOn => {
+                    *brightness.entry(light).or_default() += 1;
+                }
+                Action::TurnOff => {
+                    let light_brightness = brightness.entry(light).or_default();
+                    *light_brightness = light_brightness.saturating_sub(1);
+                }
+                Action::Toggle => {
+                    *brightness.entry(light).or_default() += 2;
+                }
+            }
+        }
+    }
+    Some(brightness.values().sum())
 }
 
 fn parse_instructions(input: &str) -> Vec<Instruction> {
