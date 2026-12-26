@@ -7,15 +7,17 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<usize> {
-    Some(input.lines().filter(|line| is_nice(line)).count())
+    let nice = input
+        .lines()
+        .filter(|s| has_enough_vowels(s) && has_double_letter(s) && !has_forbidden_pair(s));
+    Some(nice.count())
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
-}
-
-fn is_nice(s: &str) -> bool {
-    has_enough_vowels(s) && has_double_letter(s) && !has_forbidden_pair(s)
+fn part_two(input: &str) -> Option<usize> {
+    let nice = input
+        .lines()
+        .filter(|s| has_repeated_pair(s) && has_letter_sandwich(s));
+    Some(nice.count())
 }
 
 fn has_enough_vowels(s: &str) -> bool {
@@ -28,4 +30,15 @@ fn has_double_letter(s: &str) -> bool {
 
 fn has_forbidden_pair(s: &str) -> bool {
     FORBIDDEN_PAIRS.into_iter().any(|pair| s.contains(pair))
+}
+
+fn has_repeated_pair(s: &str) -> bool {
+    let chars: Vec<char> = s.chars().collect();
+    chars
+        .array_windows()
+        .any(|[a, b]| s.matches(&format!("{a}{b}")).nth(1).is_some())
+}
+
+fn has_letter_sandwich(s: &str) -> bool {
+    s.as_bytes().array_windows().any(|[a, _, b]| a == b)
 }
