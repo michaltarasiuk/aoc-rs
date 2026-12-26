@@ -33,10 +33,10 @@ fn has_forbidden_pair(s: &str) -> bool {
 }
 
 fn has_repeated_pair(s: &str) -> bool {
-    s.chars()
-        .collect::<Vec<char>>()
-        .array_windows()
-        .any(|[a, b]| s.matches(&format!("{a}{b}")).nth(1).is_some())
+    s.as_bytes()
+        .windows(2)
+        .enumerate()
+        .any(|(i, pair)| s.as_bytes()[i + 2..].windows(2).any(|other| other == pair))
 }
 
 fn has_letter_sandwich(s: &str) -> bool {
