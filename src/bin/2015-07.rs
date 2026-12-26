@@ -27,6 +27,7 @@ fn part_two(input: &str) -> Option<u16> {
 
 fn run_instructions<'a>(instructions: &[Instruction<'a>], signals: &mut HashMap<&'a str, u16>) {
     let mut queue: VecDeque<_> = instructions.iter().collect();
+    let mut skipped: usize = 0;
 
     while let Some(instruction) = queue.pop_front() {
         let (tokens, target) = instruction;
@@ -56,8 +57,11 @@ fn run_instructions<'a>(instructions: &[Instruction<'a>], signals: &mut HashMap<
 
         if let Some(signal) = signal {
             signals.entry(*target).or_insert(signal);
+            skipped = 0;
         } else {
+            skipped += 1;
             queue.push_back(instruction);
+            assert!(skipped < queue.len(), "some wires never get a signal");
         }
     }
 }
