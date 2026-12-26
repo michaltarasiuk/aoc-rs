@@ -1,10 +1,6 @@
 use std::collections::HashSet;
 
-#[derive(PartialEq, Eq, Hash)]
-struct Point {
-    x: u64,
-    y: u64,
-}
+type Point = (u64, u64);
 
 struct Rect {
     from: Point,
@@ -13,8 +9,9 @@ struct Rect {
 
 impl Rect {
     fn points(&self) -> impl Iterator<Item = Point> {
-        (self.from.x..=self.to.x)
-            .flat_map(move |x| (self.from.y..=self.to.y).map(move |y| Point { x, y }))
+        let (from_x, from_y) = self.from;
+        let (to_x, to_y) = self.to;
+        (from_x..=to_x).flat_map(move |x| (from_y..=to_y).map(move |y| (x, y)))
     }
 }
 
@@ -88,8 +85,5 @@ fn parse_rect(rect: &str) -> Option<Rect> {
 
 fn parse_point(point: &str) -> Option<Point> {
     let (x, y) = point.split_once(',')?;
-    Some(Point {
-        x: x.parse().ok()?,
-        y: y.parse().ok()?,
-    })
+    Some((x.parse().ok()?, y.parse().ok()?))
 }
