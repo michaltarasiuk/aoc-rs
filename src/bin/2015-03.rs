@@ -18,7 +18,7 @@ fn part_two(input: &str) -> Option<usize> {
     let mut santa = initial_position();
     let mut robo_santa = initial_position();
     let mut visited_houses = HashSet::from([santa, robo_santa]);
-    for (turn, direction) in input.chars().enumerate() {
+    for (turn, direction) in input.char_indices() {
         let deliverer = if turn.is_multiple_of(2) {
             &mut santa
         } else {
