@@ -1,11 +1,13 @@
 use std::collections::HashSet;
 
+const START: (i64, i64) = (0, 0);
+
 fn main() {
     aoc::run(2015, 3, part_one, part_two);
 }
 
 fn part_one(input: &str) -> Option<usize> {
-    let mut santa = initial_position();
+    let mut santa = START;
     let mut visited_houses = HashSet::from([santa]);
     for direction in input.chars() {
         step(&mut santa, direction);
@@ -15,10 +17,10 @@ fn part_one(input: &str) -> Option<usize> {
 }
 
 fn part_two(input: &str) -> Option<usize> {
-    let mut santa = initial_position();
-    let mut robo_santa = initial_position();
+    let mut santa = START;
+    let mut robo_santa = START;
     let mut visited_houses = HashSet::from([santa, robo_santa]);
-    for (turn, direction) in input.char_indices() {
+    for (turn, direction) in input.chars().enumerate() {
         let deliverer = if turn.is_multiple_of(2) {
             &mut santa
         } else {
@@ -28,10 +30,6 @@ fn part_two(input: &str) -> Option<usize> {
         visited_houses.insert(*deliverer);
     }
     Some(visited_houses.len())
-}
-
-fn initial_position() -> (i64, i64) {
-    (0, 0)
 }
 
 fn step((x, y): &mut (i64, i64), direction: char) {
