@@ -6,14 +6,14 @@ struct Point {
 }
 
 struct Rect {
-    from: Point,
-    to: Point,
+    a: Point,
+    b: Point,
 }
 
 impl Rect {
     fn points(&self) -> impl Iterator<Item = Point> {
-        let Rect { from, to } = self;
-        (from.y..=to.y).flat_map(move |y| (from.x..=to.x).map(move |x| Point { x, y }))
+        let Rect { a, b } = self;
+        (a.y..=b.y).flat_map(move |y| (a.x..=b.x).map(move |x| Point { x, y }))
     }
 }
 
@@ -84,8 +84,8 @@ fn parse_instruction(line: &str) -> Instruction {
 fn parse_rect(rect: &str) -> Option<Rect> {
     let (from, to) = rect.split_once(" through ")?;
     Some(Rect {
-        from: parse_point(from)?,
-        to: parse_point(to)?,
+        a: parse_point(from)?,
+        b: parse_point(to)?,
     })
 }
 
