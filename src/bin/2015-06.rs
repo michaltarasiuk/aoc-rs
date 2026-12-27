@@ -62,8 +62,8 @@ fn part_two(input: &str) -> Option<u64> {
     Some(lights.iter().sum())
 }
 
-fn parse_instructions(input: &str) -> Vec<Instruction> {
-    input.lines().map(parse_instruction).collect()
+fn parse_instructions(input: &str) -> impl Iterator<Item = Instruction> {
+    input.lines().map(parse_instruction)
 }
 
 fn parse_instruction(line: &str) -> Instruction {
