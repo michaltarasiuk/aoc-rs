@@ -7,49 +7,41 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<u16> {
-    let mut signals = HashMap::new();
     let instructions = parse_instructions(input);
-    run_instructions(&instructions, &mut signals);
-    let a = *signals.get("a").expect("wire a should have a signal");
-    Some(a)
+    Some(signal_on_a(&instructions, HashMap::new()))
 }
 
 fn part_two(input: &str) -> Option<u16> {
-    let mut signals = HashMap::new();
     let instructions = parse_instructions(input);
-    run_instructions(&instructions, &mut signals);
-    let a = *signals.get("a").expect("wire a should have a signal");
-    let mut signals = HashMap::from([("b", a)]);
-    run_instructions(&instructions, &mut signals);
-    let a = *signals.get("a").expect("wire a should have a signal");
-    Some(a)
+    let a = signal_on_a(&instructions, HashMap::new());
+    Some(signal_on_a(&instructions, HashMap::from([("b", a)])))
 }
 
-fn run_instructions<'a>(instructions: &[Instruction<'a>], signals: &mut HashMap<&'a str, u16>) {
+fn signal_on_a<'a>(instructions: &[Instruction<'a>], mut signals: HashMap<&'a str, u16>) -> u16 {
     let mut queue: VecDeque<_> = instructions.iter().collect();
     let mut skipped: usize = 0;
 
     while let Some(instruction) = queue.pop_front() {
         let (tokens, target) = instruction;
         let signal = match tokens[..] {
-            [operand] => resolve(operand, signals),
-            ["NOT", operand] => resolve(operand, signals).map(|signal| !signal),
+            [operand] => resolve(operand, &signals),
+            ["NOT", operand] => resolve(operand, &signals).map(|signal| !signal),
 
-            [left, "AND", right] => resolve(left, signals)
-                .zip(resolve(right, signals))
+            [left, "AND", right] => resolve(left, &signals)
+                .zip(resolve(right, &signals))
                 .map(|(left, right)| left & right),
 
-            [left, "OR", right] => resolve(left, signals)
-                .zip(resolve(right, signals))
+            [left, "OR", right] => resolve(left, &signals)
+                .zip(resolve(right, &signals))
                 .map(|(left, right)| left | right),
 
             [left, "LSHIFT", amount] => {
                 let amount: u32 = amount.parse().expect("amount should be a number");
-                resolve(left, signals).map(|left| left << amount)
+                resolve(left, &signals).map(|left| left << amount)
             }
             [left, "RSHIFT", amount] => {
                 let amount: u32 = amount.parse().expect("amount should be a number");
-                resolve(left, signals).map(|left| left >> amount)
+                resolve(left, &signals).map(|left| left >> amount)
             }
 
             _ => panic!("unknown expression: {tokens:?}"),
@@ -64,6 +56,8 @@ fn run_instructions<'a>(instructions: &[Instruction<'a>], signals: &mut HashMap<
             assert!(skipped < queue.len(), "some wires never get a signal");
         }
     }
+
+    signals["a"]
 }
 
 fn resolve(operand: &str, signals: &HashMap<&str, u16>) -> Option<u16> {
