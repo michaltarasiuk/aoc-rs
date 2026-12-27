@@ -5,11 +5,7 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<usize> {
-    let mut total_instructions = 0;
-    for line in input.lines() {
-        total_instructions += shortest_instructions(line);
-    }
-    Some(total_instructions)
+    Some(input.lines().map(shortest_instructions).sum())
 }
 
 fn part_two(input: &str) -> Option<usize> {
