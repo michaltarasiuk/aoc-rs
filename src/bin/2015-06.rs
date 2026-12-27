@@ -1,6 +1,9 @@
-use std::collections::{HashMap, HashSet};
+const SIZE: usize = 1000;
 
-type Point = (u64, u64);
+struct Point {
+    x: usize,
+    y: usize,
+}
 
 struct Rect {
     from: Point,
@@ -9,9 +12,8 @@ struct Rect {
 
 impl Rect {
     fn points(&self) -> impl Iterator<Item = Point> {
-        let xs = self.from.0..=self.to.0;
-        let ys = self.from.1..=self.to.1;
-        xs.flat_map(move |x| ys.clone().map(move |y| (x, y)))
+        let Rect { from, to } = self;
+        (from.y..=to.y).flat_map(move |y| (from.x..=to.x).map(move |x| Point { x, y }))
     }
 }
 
@@ -31,46 +33,33 @@ fn main() {
 }
 
 fn part_one(input: &str) -> Option<usize> {
-    let mut lit_lights = HashSet::new();
+    let mut lights = vec![false; SIZE * SIZE];
     for Instruction { action, rect } in parse_instructions(input) {
-        for light in rect.points() {
-            match action {
-                Action::TurnOn => {
-                    lit_lights.insert(light);
-                }
-                Action::TurnOff => {
-                    lit_lights.remove(&light);
-                }
-                Action::Toggle => {
-                    if !lit_lights.remove(&light) {
-                        lit_lights.insert(light);
-                    }
-                }
-            }
+        for Point { x, y } in rect.points() {
+            let light = &mut lights[x + y * SIZE];
+            *light = match action {
+                Action::TurnOn => true,
+                Action::TurnOff => false,
+                Action::Toggle => !*light,
+            };
         }
     }
-    Some(lit_lights.len())
+    Some(lights.into_iter().filter(|&light| light).count())
 }
 
 fn part_two(input: &str) -> Option<u64> {
-    let mut brightness: HashMap<Point, u64> = HashMap::new();
+    let mut lights = vec![0_u64; SIZE * SIZE];
     for Instruction { action, rect } in parse_instructions(input) {
-        for light in rect.points() {
-            match action {
-                Action::TurnOn => {
-                    *brightness.entry(light).or_default() += 1;
-                }
-                Action::TurnOff => {
-                    let light_brightness = brightness.entry(light).or_default();
-                    *light_brightness = light_brightness.saturating_sub(1);
-                }
-                Action::Toggle => {
-                    *brightness.entry(light).or_default() += 2;
-                }
-            }
+        for Point { x, y } in rect.points() {
+            let light = &mut lights[x + y * SIZE];
+            *light = match action {
+                Action::TurnOn => *light + 1,
+                Action::TurnOff => light.saturating_sub(1),
+                Action::Toggle => *light + 2,
+            };
         }
     }
-    Some(brightness.values().sum())
+    Some(lights.iter().sum())
 }
 
 fn parse_instructions(input: &str) -> Vec<Instruction> {
@@ -102,5 +91,8 @@ fn parse_rect(rect: &str) -> Option<Rect> {
 
 fn parse_point(point: &str) -> Option<Point> {
     let (x, y) = point.split_once(',')?;
-    Some((x.parse().ok()?, y.parse().ok()?))
+    Some(Point {
+        x: x.parse().ok()?,
+        y: y.parse().ok()?,
+    })
 }
