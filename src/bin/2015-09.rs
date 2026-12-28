@@ -5,14 +5,8 @@ fn main() {
 }
 
 fn part_one(input: &str) -> u64 {
-    let distances: HashMap<_, _> = input
-        .lines()
-        .map(|line| parse_leg(line).expect("invalid leg"))
-        .flat_map(|(a, b, distance)| [((a, b), distance), ((b, a), distance)])
-        .collect();
-
-    let cities: Vec<_> = distances.keys().map(|&(city, _)| city).collect();
-    let cities: HashSet<_> = cities.into_iter().collect();
+    let distances = parse_distances(input);
+    let cities = cities(&distances);
 
     routes(&cities)
         .iter()
@@ -21,14 +15,33 @@ fn part_one(input: &str) -> u64 {
         .expect("no routes")
 }
 
-fn part_two(_input: &str) -> u64 {
-    todo!()
+fn part_two(input: &str) -> u64 {
+    let distances = parse_distances(input);
+    let cities = cities(&distances);
+
+    routes(&cities)
+        .iter()
+        .map(|route| route_distance(route, &distances).expect("missing distance"))
+        .max()
+        .expect("no routes")
+}
+
+fn parse_distances(input: &str) -> HashMap<(&str, &str), u64> {
+    input
+        .lines()
+        .map(|line| parse_leg(line).expect("invalid leg"))
+        .flat_map(|(a, b, distance)| [((a, b), distance), ((b, a), distance)])
+        .collect()
 }
 
 fn parse_leg(line: &str) -> Option<(&str, &str, u64)> {
     let (pair, distance) = line.split_once(" = ")?;
     let (a, b) = pair.split_once(" to ")?;
     Some((a, b, distance.parse().ok()?))
+}
+
+fn cities<'a>(distances: &HashMap<(&'a str, &'a str), u64>) -> HashSet<&'a str> {
+    distances.keys().map(|&(city, _)| city).collect()
 }
 
 fn routes<'a>(cities: &HashSet<&'a str>) -> Vec<Vec<&'a str>> {
