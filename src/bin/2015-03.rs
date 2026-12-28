@@ -6,17 +6,17 @@ fn main() {
     aoc::run(2015, 3, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<usize> {
+fn part_one(input: &str) -> usize {
     let mut santa = START;
     let mut visited_houses = HashSet::from([santa]);
     for direction in input.chars() {
         step(&mut santa, direction);
         visited_houses.insert(santa);
     }
-    Some(visited_houses.len())
+    visited_houses.len()
 }
 
-fn part_two(input: &str) -> Option<usize> {
+fn part_two(input: &str) -> usize {
     let mut santa = START;
     let mut robo_santa = START;
     let mut visited_houses = HashSet::from([santa, robo_santa]);
@@ -29,7 +29,7 @@ fn part_two(input: &str) -> Option<usize> {
         step(deliverer, direction);
         visited_houses.insert(*deliverer);
     }
-    Some(visited_houses.len())
+    visited_houses.len()
 }
 
 fn step((x, y): &mut (i64, i64), direction: char) {

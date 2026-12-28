@@ -5,14 +5,14 @@ fn main() {
     aoc::run(2026, 2, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<u64> {
-    Some(travel(input.chars()))
+fn part_one(input: &str) -> u64 {
+    travel(input.chars())
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> u64 {
     let mut program: Vec<char> = input.chars().collect();
     rearrange(&mut program);
-    Some(travel(program))
+    travel(program)
 }
 
 fn travel(program: impl IntoIterator<Item = char>) -> u64 {

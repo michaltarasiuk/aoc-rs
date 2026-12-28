@@ -16,18 +16,18 @@ fn main() {
     aoc::run(2026, 5, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> u64 {
     let buttons = parse_buttons(input);
     let seen = reachable(&buttons, |_, presses| presses <= MAX_PRESSES);
-    Some(seen.iter().sum())
+    seen.iter().sum()
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> u64 {
     let buttons = parse_buttons(input);
     let seen = reachable(&buttons, |display, _| {
         display.to_string().len() <= MAX_DIGITS
     });
-    Some(seen.iter().sum())
+    seen.iter().sum()
 }
 
 fn reachable(buttons: &[Button], allowed: impl Fn(u64, u64) -> bool) -> HashSet<u64> {

@@ -32,7 +32,7 @@ fn main() {
     aoc::run(2015, 6, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<usize> {
+fn part_one(input: &str) -> usize {
     let mut lights = vec![false; SIZE * SIZE];
     for Instruction { action, rect } in parse_instructions(input) {
         for Point { x, y } in rect.points() {
@@ -44,10 +44,10 @@ fn part_one(input: &str) -> Option<usize> {
             };
         }
     }
-    Some(lights.into_iter().filter(|&light| light).count())
+    lights.into_iter().filter(|&light| light).count()
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> u64 {
     let mut lights = vec![0_u64; SIZE * SIZE];
     for Instruction { action, rect } in parse_instructions(input) {
         for Point { x, y } in rect.points() {
@@ -59,7 +59,7 @@ fn part_two(input: &str) -> Option<u64> {
             };
         }
     }
-    Some(lights.iter().sum())
+    lights.iter().sum()
 }
 
 fn parse_instructions(input: &str) -> impl Iterator<Item = Instruction> {

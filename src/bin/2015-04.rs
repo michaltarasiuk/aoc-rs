@@ -2,12 +2,12 @@ fn main() {
     aoc::run(2015, 4, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<u64> {
-    Some(find_number(input, "00000"))
+fn part_one(input: &str) -> u64 {
+    find_number(input, "00000")
 }
 
-fn part_two(input: &str) -> Option<u64> {
-    Some(find_number(input, "000000"))
+fn part_two(input: &str) -> u64 {
+    find_number(input, "000000")
 }
 
 fn find_number(input: &str, prefix: &str) -> u64 {

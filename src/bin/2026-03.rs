@@ -4,7 +4,7 @@ fn main() {
     aoc::run(2026, 3, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> u64 {
     let grid = parse_grid(input);
 
     let mut squares = 0;
@@ -24,11 +24,11 @@ fn part_one(input: &str) -> Option<u64> {
             }
         }
     }
-    Some(squares)
+    squares
 }
 
-fn part_two(_input: &str) -> Option<u64> {
-    None
+fn part_two(_input: &str) -> u64 {
+    todo!()
 }
 
 fn parse_grid(input: &str) -> Vec<Vec<char>> {

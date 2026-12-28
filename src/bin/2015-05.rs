@@ -6,18 +6,18 @@ fn main() {
     aoc::run(2015, 5, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<usize> {
+fn part_one(input: &str) -> usize {
     let nice = input
         .lines()
         .filter(|s| has_enough_vowels(s) && has_double_letter(s) && !has_forbidden_pair(s));
-    Some(nice.count())
+    nice.count()
 }
 
-fn part_two(input: &str) -> Option<usize> {
+fn part_two(input: &str) -> usize {
     let nice = input
         .lines()
         .filter(|s| has_repeated_pair(s) && has_letter_sandwich(s));
-    Some(nice.count())
+    nice.count()
 }
 
 fn has_enough_vowels(s: &str) -> bool {

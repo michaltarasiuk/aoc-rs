@@ -4,12 +4,12 @@ fn main() {
     aoc::run(2026, 1, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<u64> {
-    Some(ids_by_count(input).iter().rev().take(3).product())
+fn part_one(input: &str) -> u64 {
+    ids_by_count(input).iter().rev().take(3).product()
 }
 
-fn part_two(input: &str) -> Option<u64> {
-    Some(ids_by_count(input).iter().take(3).product())
+fn part_two(input: &str) -> u64 {
+    ids_by_count(input).iter().take(3).product()
 }
 
 fn ids_by_count(input: &str) -> Vec<u64> {

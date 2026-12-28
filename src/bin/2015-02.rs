@@ -2,7 +2,7 @@ fn main() {
     aoc::run(2015, 2, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<u64> {
+fn part_one(input: &str) -> u64 {
     let paper: u64 = input
         .lines()
         .map(parse_box)
@@ -11,16 +11,16 @@ fn part_one(input: &str) -> Option<u64> {
             2 * a + 2 * b + 2 * c + a.min(b).min(c)
         })
         .sum();
-    Some(paper)
+    paper
 }
 
-fn part_two(input: &str) -> Option<u64> {
+fn part_two(input: &str) -> u64 {
     let ribbon: u64 = input
         .lines()
         .map(parse_box)
         .map(|(l, w, h)| 2 * (l + w).min(w + h).min(h + l) + l * w * h)
         .sum();
-    Some(ribbon)
+    ribbon
 }
 
 fn parse_box(line: &str) -> (u64, u64, u64) {

@@ -4,13 +4,13 @@ fn main() {
     aoc::run(2026, 4, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<usize> {
-    Some(input.lines().map(shortest_instructions).sum())
+fn part_one(input: &str) -> usize {
+    input.lines().map(shortest_instructions).sum()
 }
 
-fn part_two(input: &str) -> Option<usize> {
+fn part_two(input: &str) -> usize {
     let barcode = input.replace('\n', "");
-    Some(shortest_instructions(&barcode))
+    shortest_instructions(&barcode)
 }
 
 fn shortest_instructions(barcode: &str) -> usize {

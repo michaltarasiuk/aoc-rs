@@ -5,8 +5,8 @@ use std::time::Instant;
 pub fn run<A: Display, B: Display>(
     year: u32,
     day: u32,
-    part_one: impl FnOnce(&str) -> Option<A>,
-    part_two: impl FnOnce(&str) -> Option<B>,
+    part_one: impl FnOnce(&str) -> A,
+    part_two: impl FnOnce(&str) -> B,
 ) {
     let input = read_input(year, day);
 
@@ -22,13 +22,10 @@ fn read_input(year: u32, day: u32) -> String {
         .to_string()
 }
 
-fn print_part<T: Display>(part: u32, input: &str, solve: impl FnOnce(&str) -> Option<T>) {
+fn print_part<T: Display>(part: u32, input: &str, solve: impl FnOnce(&str) -> T) {
     let start = Instant::now();
     let answer = solve(input);
     let elapsed = start.elapsed();
 
-    match answer {
-        Some(answer) => println!("Part {part}: {answer} ({elapsed:.1?})"),
-        None => println!("Part {part}: not solved yet"),
-    }
+    println!("Part {part}: {answer} ({elapsed:.1?})");
 }

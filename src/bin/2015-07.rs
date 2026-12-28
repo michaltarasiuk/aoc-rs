@@ -6,15 +6,15 @@ fn main() {
     aoc::run(2015, 7, part_one, part_two);
 }
 
-fn part_one(input: &str) -> Option<u16> {
+fn part_one(input: &str) -> u16 {
     let instructions = parse_instructions(input);
-    Some(signal_on_a(&instructions, HashMap::new()))
+    signal_on_a(&instructions, HashMap::new())
 }
 
-fn part_two(input: &str) -> Option<u16> {
+fn part_two(input: &str) -> u16 {
     let instructions = parse_instructions(input);
     let a = signal_on_a(&instructions, HashMap::new());
-    Some(signal_on_a(&instructions, HashMap::from([("b", a)])))
+    signal_on_a(&instructions, HashMap::from([("b", a)]))
 }
 
 fn signal_on_a<'a>(instructions: &[Instruction<'a>], mut signals: HashMap<&'a str, u16>) -> u16 {
