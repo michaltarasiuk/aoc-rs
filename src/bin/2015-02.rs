@@ -3,24 +3,22 @@ fn main() {
 }
 
 fn part_one(input: &str) -> u64 {
-    let paper: u64 = input
+    input
         .lines()
         .map(parse_box)
         .map(|(l, w, h)| {
             let (a, b, c) = (l * w, w * h, h * l);
             2 * a + 2 * b + 2 * c + a.min(b).min(c)
         })
-        .sum();
-    paper
+        .sum()
 }
 
 fn part_two(input: &str) -> u64 {
-    let ribbon: u64 = input
+    input
         .lines()
         .map(parse_box)
         .map(|(l, w, h)| 2 * (l + w).min(w + h).min(h + l) + l * w * h)
-        .sum();
-    ribbon
+        .sum()
 }
 
 fn parse_box(line: &str) -> (u64, u64, u64) {
