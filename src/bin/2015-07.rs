@@ -36,12 +36,10 @@ fn signal_on_a<'a>(instructions: &[Instruction<'a>], mut signals: HashMap<&'a st
                 .map(|(left, right)| left | right),
 
             [left, "LSHIFT", amount] => {
-                let amount: u32 = amount.parse().expect("amount should be a number");
-                resolve(left, &signals).map(|left| left << amount)
+                resolve(left, &signals).map(|left| left << parse_amount(amount))
             }
             [left, "RSHIFT", amount] => {
-                let amount: u32 = amount.parse().expect("amount should be a number");
-                resolve(left, &signals).map(|left| left >> amount)
+                resolve(left, &signals).map(|left| left >> parse_amount(amount))
             }
 
             _ => panic!("unknown expression: {tokens:?}"),
@@ -65,6 +63,10 @@ fn resolve(operand: &str, signals: &HashMap<&str, u16>) -> Option<u16> {
         .parse()
         .ok()
         .or_else(|| signals.get(operand).copied())
+}
+
+fn parse_amount(amount: &str) -> u32 {
+    amount.parse().expect("amount should be a number")
 }
 
 fn parse_instructions(input: &str) -> Vec<Instruction<'_>> {
