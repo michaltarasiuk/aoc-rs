@@ -14,38 +14,20 @@ fn part_two(input: &str) -> usize {
 }
 
 fn shortest_instructions(barcode: &str) -> usize {
-    let mut size = 1;
     let colors: Vec<char> = barcode.chars().collect();
-    loop {
-        let groups = group_by_slot(&colors, size);
-        if matches(&groups) {
-            break size;
-        }
-        size += 1;
-    }
+    (1..=colors.len())
+        .find(|&size| repeats_every(&colors, size))
+        .expect("the whole barcode always fits")
 }
 
-fn group_by_slot(colors: &[char], size: usize) -> Vec<Vec<char>> {
-    let mut groups = vec![Vec::new(); size];
-    for chunk in colors.chunks(size) {
-        for (slot, &color) in chunk.iter().enumerate() {
-            groups[slot].push(color);
-        }
-    }
-    groups
-}
-
-fn matches(groups: &[Vec<char>]) -> bool {
-    groups.iter().all(|group| {
-        let known: Vec<char> = group
+fn repeats_every(colors: &[char], size: usize) -> bool {
+    (0..size).all(|slot| {
+        let mut known = colors
             .iter()
-            .copied()
-            .filter(|&color| color != UNKNOWN)
-            .collect();
-        all_equal(&known)
+            .skip(slot)
+            .step_by(size)
+            .filter(|&&color| color != UNKNOWN);
+        let first = known.next();
+        known.all(|color| Some(color) == first)
     })
-}
-
-fn all_equal(colors: &[char]) -> bool {
-    colors.windows(2).all(|part| part[0] == part[1])
 }
