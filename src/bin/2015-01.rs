@@ -7,14 +7,15 @@ fn part_one(input: &str) -> i64 {
 }
 
 fn part_two(input: &str) -> usize {
-    let mut floor = 0;
-    for (position, instruction) in (1..).zip(input.chars()) {
-        floor += floor_change(instruction);
-        if floor == -1 {
-            return position;
-        }
-    }
-    panic!("never enters the basement")
+    input
+        .chars()
+        .scan(0, |floor, instruction| {
+            *floor += floor_change(instruction);
+            Some(*floor)
+        })
+        .position(|floor| floor == -1)
+        .map(|index| index + 1)
+        .expect("never enters the basement")
 }
 
 fn floor_change(instruction: char) -> i64 {
