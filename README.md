@@ -21,4 +21,6 @@ Shared helpers live in `src/lib.rs`. Inputs are not committed, as the
 [AoC author asks](https://adventofcode.com/about).
 
 Number types: `u64` for puzzle values and answers, `usize` for indexes and
-lengths, and `i64` only when a value can be negative.
+lengths, and `i64` only when a value can be negative. When a std API returns
+another type (like `leading_zeros` returning `u32`), keep that type instead of
+converting.
