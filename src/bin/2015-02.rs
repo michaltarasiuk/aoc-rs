@@ -5,10 +5,10 @@ fn main() {
 fn part_one(input: &str) -> u64 {
     input
         .lines()
-        .map(parse_box)
-        .map(|(l, w, h)| {
-            let (a, b, c) = (l * w, w * h, h * l);
-            2 * a + 2 * b + 2 * c + a.min(b).min(c)
+        .map(parse_sorted_box)
+        .map(|(a, b, c)| {
+            let [ab, bc, ca] = [a * b, b * c, c * a];
+            2 * (ab + bc + ca) + ab
         })
         .sum()
 }
@@ -16,18 +16,19 @@ fn part_one(input: &str) -> u64 {
 fn part_two(input: &str) -> u64 {
     input
         .lines()
-        .map(parse_box)
-        .map(|(l, w, h)| 2 * (l + w).min(w + h).min(h + l) + l * w * h)
+        .map(parse_sorted_box)
+        .map(|(a, b, c)| 2 * (a + b) + a * b * c)
         .sum()
 }
 
-fn parse_box(line: &str) -> (u64, u64, u64) {
-    let dimensions: Vec<u64> = line
+fn parse_sorted_box(line: &str) -> (u64, u64, u64) {
+    let mut dimensions: Vec<u64> = line
         .split('x')
         .map(|dimension| dimension.parse().expect("dimension should be a number"))
         .collect();
-    let [l, w, h] = dimensions[..] else {
+    dimensions.sort_unstable();
+    let [a, b, c] = dimensions[..] else {
         panic!("box should have 3 dimensions: {line:?}")
     };
-    (l, w, h)
+    (a, b, c)
 }
