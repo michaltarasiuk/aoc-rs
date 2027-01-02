@@ -7,15 +7,19 @@ fn main() {
 }
 
 fn part_one(input: &str) -> usize {
-    input
-        .lines()
-        .map(parse_pair)
+    parse_pairs(input)
         .filter(|(a, b)| fully_contains(a, b) || fully_contains(b, a))
         .count()
 }
 
-fn part_two(_input: &str) -> u64 {
-    todo!()
+fn part_two(input: &str) -> usize {
+    parse_pairs(input)
+        .filter(|(a, b)| overlaps(a, b) || overlaps(b, a))
+        .count()
+}
+
+fn parse_pairs(input: &str) -> impl Iterator<Item = (Assignment, Assignment)> {
+    input.lines().map(parse_pair)
 }
 
 fn parse_pair(line: &str) -> (Assignment, Assignment) {
@@ -34,5 +38,9 @@ fn parse_assignment(assignment: &str) -> Assignment {
 }
 
 fn fully_contains(outer: &Assignment, inner: &Assignment) -> bool {
-    inner.clone().all(|section| outer.contains(&section))
+    outer.contains(inner.start()) && outer.contains(inner.end())
+}
+
+fn overlaps(outer: &Assignment, inner: &Assignment) -> bool {
+    inner.clone().any(|section| outer.contains(&section))
 }
