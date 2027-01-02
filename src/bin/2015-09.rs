@@ -29,15 +29,16 @@ fn part_two(input: &str) -> u64 {
 fn parse_distances(input: &str) -> HashMap<(&str, &str), u64> {
     input
         .lines()
-        .map(|line| parse_leg(line).expect("invalid leg"))
+        .map(parse_leg)
         .flat_map(|(a, b, distance)| [((a, b), distance), ((b, a), distance)])
         .collect()
 }
 
-fn parse_leg(line: &str) -> Option<(&str, &str, u64)> {
-    let (pair, distance) = line.split_once(" = ")?;
-    let (a, b) = pair.split_once(" to ")?;
-    Some((a, b, distance.parse().ok()?))
+fn parse_leg(line: &str) -> (&str, &str, u64) {
+    let (pair, distance) = line.split_once(" = ").expect("leg should have a distance");
+    let (a, b) = pair.split_once(" to ").expect("leg should have two cities");
+    let distance = distance.parse().expect("distance should be a number");
+    (a, b, distance)
 }
 
 fn cities<'a>(distances: &HashMap<(&'a str, &'a str), u64>) -> HashSet<&'a str> {

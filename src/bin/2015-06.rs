@@ -67,7 +67,7 @@ fn parse_instructions(input: &str) -> impl Iterator<Item = Instruction> {
 }
 
 fn parse_instruction(line: &str) -> Instruction {
-    let (action, rect_text) = if let Some(rest) = line.strip_prefix("turn on ") {
+    let (action, rect) = if let Some(rest) = line.strip_prefix("turn on ") {
         (Action::TurnOn, rest)
     } else if let Some(rest) = line.strip_prefix("turn off ") {
         (Action::TurnOff, rest)
@@ -77,22 +77,26 @@ fn parse_instruction(line: &str) -> Instruction {
         panic!("unknown action: {line:?}")
     };
 
-    let rect = parse_rect(rect_text).unwrap_or_else(|| panic!("invalid rect: {line:?}"));
-    Instruction { action, rect }
+    Instruction {
+        action,
+        rect: parse_rect(rect),
+    }
 }
 
-fn parse_rect(rect: &str) -> Option<Rect> {
-    let (from, to) = rect.split_once(" through ")?;
-    Some(Rect {
-        a: parse_point(from)?,
-        b: parse_point(to)?,
-    })
+fn parse_rect(rect: &str) -> Rect {
+    let (from, to) = rect
+        .split_once(" through ")
+        .expect("rect should have two corners");
+    Rect {
+        a: parse_point(from),
+        b: parse_point(to),
+    }
 }
 
-fn parse_point(point: &str) -> Option<Point> {
-    let (x, y) = point.split_once(',')?;
-    Some(Point {
-        x: x.parse().ok()?,
-        y: y.parse().ok()?,
-    })
+fn parse_point(point: &str) -> Point {
+    let (x, y) = point.split_once(',').expect("point should have a comma");
+    Point {
+        x: x.parse().expect("x should be a number"),
+        y: y.parse().expect("y should be a number"),
+    }
 }
